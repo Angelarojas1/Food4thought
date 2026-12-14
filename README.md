@@ -265,7 +265,7 @@ The provided code reproduces:
 | Figure | binscatter_fish_vs_coastland50.png | code/py/validate_recipes_geovariables.py | Line 368. |
 | Figure | scatter_fish_vs_suitability.pdf | code/py/validate_recipes_geovariables.py | Line 409. |
 | Figure | share_meat_density_log_log.png | code/py/validate_recipes_geovariables.py | Line 973. Rebuilt section; reproduces n = 217 (r = 0.326 vs 0.330 in the June 2026 version). |
-| Figure | share_preservation.pdf | spices_fermentation_temperature.do | Line 79. Not yet in this repo. |
+| Figure | share_preservation.pdf | map_share_preservation.do | Line 79. Not yet in this repo. |
 | Figure | scatter_gr1d_temp.pdf | correlation-mg-sb.do | Line 242. |
 | Figure | scatter_spices_temp.pdf | correlation-mg-sb.do | Line 35. |
 | Figure | american_heat_map.pdf | native_america.do | Line 692. |
