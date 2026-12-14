@@ -265,7 +265,7 @@ The provided code reproduces:
 | Figure | binscatter_fish_vs_coastland50.png | code/py/validate_recipes_geovariables.py | Line 368. |
 | Figure | scatter_fish_vs_suitability.pdf | code/py/validate_recipes_geovariables.py | Line 409. |
 | Figure | share_meat_density_log_log.png | code/py/validate_recipes_geovariables.py | Line 973. Rebuilt section; reproduces n = 217 (r = 0.326 vs 0.330 in the June 2026 version). |
-| Figure | share_preservation.pdf | map_share_preservation.do | Line 79. Not yet in this repo. |
+| Figure | share_preservation.pdf | map_share_preservation.do | Line 79. |
 | Figure | scatter_gr1d_temp.pdf | correlation-mg-sb.do | Line 242. |
 | Figure | scatter_spices_temp.pdf | correlation-mg-sb.do | Line 35. |
 | Figure | american_heat_map.pdf | native_america.do | Line 692. |
@@ -287,7 +287,7 @@ The provided code reproduces:
 | Figure | canonical_entropy_norm_vs_language.png | code/py/recipe_ethnic_diversity_ar.py | Line 673. |
 | Figure | jaccard_mean_vs_migration_herf.png | code/py/recipe_ethnic_diversity_ar.py | Line 692. |
 | Figure | canonical_entropy_norm_vs_migration_herf.png | code/py/recipe_ethnic_diversity_ar.py | Line 692. |
-| Figure | cuisine_map.png | NA | Created manually using QGis. |
+| Figure | cuisine_map.png | NA | Created manually using QGis. See instructions below.|
 | Figure | cuisine_diversity_script.png (replaces the QGIS map cusine_diversity.png) | code/py/recipe_ethnic_diversity_ar.py | Line 1104. |
 | Figure | median_ingredients_fem.png | scatters-mg.do | Line 70. |
 | Figure | median_totaltime_fem.png | scatters-mg.do | Line 70. |
@@ -341,6 +341,15 @@ The provided code reproduces:
 | Table | reg_gr1d_temp.tex | correlations-mg-sb.do | Line 307. |
 | Table | reg_time_temp.tex | correlations-mg-sb.do | Line 184. |
 
+### Details
+- Figure cuisine_map.png: 
+  - Create a new map document in QGis, browse to the folder
+“data\raw\World Bank Official Boundaries - Admin 0_all_layers” in the “Catalog”, with file "WB_GAD_ADM0_complete.shp".
+  - Go to Layer, Add Layer, Add Vector Layer, in Vector dataset find "data\coded\recipes\complexity_recipe.csv", in AUTODETECT_TYPE select yes, click on Add.
+  - Right click on the shapefile, go to properties, then go to Joins, in Join layer field choose complexity_recipe. In Join field and Target field choose ISO_A3. Click ok and then ok again.
+  - Right click on the shapefile, go to properties, then go to Symbology, choose Graduated, in Value select complexity_recipe_z_pca_recipe, in Color ramp choose YlOrRd, in legend precision type 3, in classes select 9 and add the following ranges min value to -0.385, -0.385 to -0.231, -0.231 to -0.138, -0.138 to -0.069, -0.069 to 0.027, 0.027 to 0.128, 0.128 to 0.322, 0.322 to 0.507, 0.507 to the maximum value. Click ok.
+  - Open again "WB_GAD_ADM0_complete.shp", choose the colors of the shape to be white and move the layer to the bottom. We do this so we have in the map the countries that don't have cuisine complexity (cc) information. 
+
 ## Requirements
 
 ### Computational Requirements
@@ -364,6 +373,8 @@ Example:
   - pandas 0.24.2
   
   - numpy 1.16.4
+ 
+- **QGis 3.44.16-Solothurn**
 
 ### Memory and Runtime and Storage Requirements
 
