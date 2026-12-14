@@ -347,8 +347,8 @@ The provided code reproduces:
 “data\raw\World Bank Official Boundaries - Admin 0_all_layers” in the “Catalog”, with file "WB_GAD_ADM0_complete.shp".
   - Go to Layer, Add Layer, Add Vector Layer, in Vector dataset find "data\coded\recipes\complexity_recipe.csv", in AUTODETECT_TYPE select yes, click on Add.
   - Right click on the shapefile, go to properties, then go to Joins, in Join layer field choose complexity_recipe. In Join field and Target field choose ISO_A3. Click ok and then ok again.
-  - Right click on the shapefile, go to properties, then go to Symbology, choose Graduated, in Value select complexity_recipe_z_pca_recipe, in Color ramp choose YlOrRd, in legend precision type 3, in classes select 9 and add the following ranges min value to -0.385, -0.385 to -0.231, -0.231 to -0.138, -0.138 to -0.069, -0.069 to 0.027, 0.027 to 0.128, 0.128 to 0.322, 0.322 to 0.507, 0.507 to the maximum value. Click ok.
-  - Open again "WB_GAD_ADM0_complete.shp", choose the colors of the shape to be white and move the layer to the bottom. We do this so we have in the map the countries that don't have cuisine complexity (cc) information. 
+  - Right click on the shapefile, go to properties, then go to Symbology, choose Graduated, in Value select complexity_recipe_z_pca_recipe, in Color ramp choose YlOrRd, in legend precision type 3, in classes select 9 and in Mode select Equal Count (Quantile). Click ok.
+  - Open again "WB_GAD_ADM0_complete.shp", choose the colors of the shape to be white and move the layer to the bottom. We do this so we have in the map the countries that don't have cuisine complexity (z_pca_recipe) information. 
 
 ## Requirements
 
