@@ -287,7 +287,7 @@ The provided code reproduces:
 | Figure | canonical_entropy_norm_vs_language.png | code/py/recipe_ethnic_diversity_ar.py | Line 673. |
 | Figure | jaccard_mean_vs_migration_herf.png | code/py/recipe_ethnic_diversity_ar.py | Line 692. |
 | Figure | canonical_entropy_norm_vs_migration_herf.png | code/py/recipe_ethnic_diversity_ar.py | Line 692. |
-| Figure | cuisine_map.png | NA | Created manually using QGis. See instructions below.|
+| Figure | cuisine_map.pdf | NA | Created manually using QGis. See instructions below.|
 | Figure | cuisine_diversity_script.png (replaces the QGIS map cusine_diversity.png) | code/py/recipe_ethnic_diversity_ar.py | Line 1104. |
 | Figure | median_ingredients_fem.png | scatters-mg.do | Line 70. |
 | Figure | median_totaltime_fem.png | scatters-mg.do | Line 70. |
@@ -343,12 +343,29 @@ The provided code reproduces:
 
 ### Details
 - Figure cuisine_map.png: 
-  - Create a new map document in QGis, browse to the folder
-“data\raw\World Bank Official Boundaries - Admin 0_all_layers” in the “Catalog”, with file "WB_GAD_ADM0_complete.shp".
-  - Go to Layer, Add Layer, Add Vector Layer, in Vector dataset find "data\coded\recipes\complexity_recipe.csv", in AUTODETECT_TYPE select yes, click on Add.
-  - Right click on the shapefile, go to properties, then go to Joins, in Join layer field choose complexity_recipe. In Join field and Target field choose ISO_A3. Click ok and then ok again.
-  - Right click on the shapefile, go to properties, then go to Symbology, choose Graduated, in Value select complexity_recipe_z_pca_recipe, in Color ramp choose YlOrRd, in legend precision type 3, in classes select 9 and in Mode select Equal Count (Quantile). Click ok.
-  - Open again "WB_GAD_ADM0_complete.shp", choose the colors of the shape to be white and move the layer to the bottom. We do this so we have in the map the countries that don't have cuisine complexity (z_pca_recipe) information. 
+  - Create a new map project in QGIS. In the Browser panel, navigate to data\raw\World Bank Official Boundaries - Admin 0_all_layers and locate the shapefile WB_GAD_ADM0_complete.shp. Add it to the map.
+  - Go to Layer → Add Layer → Add Vector Layer. Under Vector Dataset(s), browse to data\coded\recipes\complexity_recipe.csv. Set Detect field types (AUTODETECT_TYPE) to Yes and click Add.
+  - Right-click the shapefile and select Properties → Joins. Click the + button to add a new join. Select complexity_recipe as the Join layer, and choose ISO_A3 as both the Join field and the Target field. Click OK to apply the join, and then OK again to close the layer properties.
+  - Open the shapefile's Properties → Symbology tab. Select Graduated as the symbology type and configure the following settings:
+Value: complexity_recipe_z_pca_recipe
+Color ramp: YlOrRd
+Legend precision: 3
+Number of classes: 9
+Mode: Equal Count (Quantile)
+Click Classify and then click OK to apply the settings.
+  - Open Properties → Labels and select Single Labels. Set the font size to 6 and use the Expression editor for the label value. Enter the following expression:
+concat(
+'⏱  ', to_string(round("complexity_recipe_median_totaltime", 0)),
+'\n',
+'🌶  ', to_string(round("complexity_recipe_w_mean_spices", 0)),
+'\n',
+'🍴  ', to_string(round("complexity_recipe_mean_ingredients", 0))
+)
+Click OK to apply the expression. Then, open the Callouts section, enable Draw Callouts, and click OK.
+  - Manually reposition the labels on the map to improve readability and minimize overlap, ensuring that the three indicators are clearly visible for each country.
+  - Add WB_GAD_ADM0_complete.shp to the map again as a separate layer. Set its fill color to white and move this layer below the joined layer in the Layers panel. This ensures that countries without available cuisine complexity data (z_pca_recipe) remain visible on the map.
+  - Click New Print Layout and assign a name to the layout. Add the map and a legend. Edit the legend to display only the cuisine complexity ranges, removing unnecessary entries. Adjust the map dimensions and page size to obtain the desired layout.
+  - In the Print Layout window, go to Layout → Export as PDF. Choose the destination folder, specify the file name, and click Save.
 
 ## Requirements
 
